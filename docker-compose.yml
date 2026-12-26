@@ -1,0 +1,100 @@
+name: labnet
+
+# Two segments, exactly like the podman build:
+#   dmz      10.10.10.0/24  — where the attacker lands (your foothold)
+#   internal 10.20.20.0/24  — internal: true, reachable only by pivoting the router
+networks:
+  dmz:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.10.0/24
+          gateway: 10.10.10.1
+  internal:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.20.20.0/24
+          gateway: 10.20.20.1
+
+services:
+  # fileserver: anonymous SMB share with planted secrets
+  nas:
+    image: dperson/samba
+    container_name: lab-nas
+    hostname: nas
+    command: ["-p", "-s", "Public;/share;yes;yes;yes", "-g", "map to guest = Bad User"]
+    volumes:
+      - ./devices/nas/share:/share:ro
+    networks:
+      dmz:
+        ipv4_address: 10.10.10.5
+    restart: unless-stopped
+
+  # workstation: DVWA (classic vulnerable web app)
+  pc1:
+    image: vulnerables/web-dvwa
+    container_name: lab-pc1
+    hostname: pc1
+    networks:
+      dmz:
+        ipv4_address: 10.10.10.10
+    restart: unless-stopped
+
+  # IP camera: HTTP admin panel, factory-default creds
+  cam1:
+    build: ./devices/camera
+    image: labnet/camera
+    container_name: lab-cam1
+    hostname: cam1
+    networks:
+      dmz:
+        ipv4_address: 10.10.10.20
+    restart: unless-stopped
+
+  # router: dual-homed gateway (DMZ + internal), vulnerable admin UI = the pivot
+  router:
+    build: ./devices/router
+    image: labnet/router
+    container_name: lab-router
+    hostname: router
+    networks:
+      dmz:
+        ipv4_address: 10.10.10.2
+      internal:
+        ipv4_address: 10.20.20.254
+    restart: unless-stopped
+
+  # phone: internal only, reachable only after pivoting the router
+  phone:
+    build: ./devices/phone
+    image: labnet/phone
+    container_name: lab-phone
+    hostname: phone
+    networks:
+      internal:
+        ipv4_address: 10.20.20.50
+    restart: unless-stopped
+
+  # rtspcam: internal only, real RTSP stream + vulnerable web admin
+  rtspcam:
+    build: ./devices/rtspcam
+    image: labnet/rtspcam
+    container_name: lab-rtspcam
+    hostname: rtspcam
+    networks:
+      internal:
+        ipv4_address: 10.20.20.60
+    restart: unless-stopped
+
+  # attacker box: your way in (DMZ only — internal is out of reach from here)
+  attacker:
+    build: ./devices/attacker
+    image: labnet/attacker
+    container_name: lab-attacker
+    hostname: attacker
+    networks:
+      dmz:
+        ipv4_address: 10.10.10.100
+    restart: unless-stopped

@@ -1,0 +1,7 @@
+IT handover notes - internal
+-----------------------------
+Workstation PC1 (10.10.10.10) web admin:  admin / password
+Camera cam1 (10.10.10.20):                admin / admin   (TODO: change!)
+Wifi router default:                      admin / admin
+
+Reminder: rotate these before the audit. - IT

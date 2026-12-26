@@ -1,0 +1,2 @@
+Device owner backup. Do not sync to cloud.
+See credentials.txt for the camera + router recovery logins.

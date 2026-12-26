@@ -1,0 +1,2 @@
+- buy milk
+- the admin account (user 1000) keeps the wifi/cam passwords in a backup file

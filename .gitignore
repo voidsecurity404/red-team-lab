@@ -1,0 +1,7 @@
+# local build / runtime cruft
+*.log
+*.bak
+*.bak.*
+.DS_Store
+__pycache__/
+*.pyc
