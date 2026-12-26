@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1060" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#ec4899"/><stop offset="1" stop-color="#d946ef"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070c1a"/><stop offset="1" stop-color="#02030a"/>
+    </linearGradient>
+    <radialGradient id="glowP" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity=".22"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowC" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity=".16"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="card" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity=".55"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#ec4899"/>
+    </marker>
+    <marker id="arrowC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#64748b"/>
+    </marker>
+
+    <!-- ===== device symbols (100x100) ===== -->
+    <symbol id="ic-hacker" viewBox="0 0 100 100">
+      <g fill="none" stroke="#e2e8f0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <!-- hood -->
+        <path d="M50 14c-20 0-30 16-30 36v6h60v-6c0-20-10-36-30-36z" fill="#0b1120" stroke="#a78bfa"/>
+        <path d="M20 56c0 0 8 8 30 8s30-8 30-8" stroke="#a78bfa"/>
+        <!-- face shadow -->
+        <path d="M34 40c0-9 7-15 16-15s16 6 16 15c0 11-8 18-16 18s-16-7-16-18z" fill="#05070f" stroke="#334155" stroke-width="2"/>
+        <!-- glowing eyes -->
+        <circle cx="43" cy="42" r="3.4" fill="#4ade80" stroke="none"/>
+        <circle cx="57" cy="42" r="3.4" fill="#4ade80" stroke="none"/>
+        <!-- laptop -->
+        <rect x="26" y="66" width="48" height="20" rx="2" fill="#0f172a" stroke="#38bdf8"/>
+        <path d="M22 90h56l-4-4H26z" fill="#1e293b" stroke="#38bdf8"/>
+        <path d="M34 72h32M34 78h22" stroke="#38bdf8" stroke-width="2"/>
+      </g>
+    </symbol>
+
+    <symbol id="ic-router" viewBox="0 0 100 100">
+      <g fill="none" stroke="#f1fa8c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 26l10 14M50 20v20M76 26l-10 14" stroke="#94a3b8"/>
+        <circle cx="24" cy="24" r="3" fill="#94a3b8" stroke="none"/><circle cx="50" cy="18" r="3" fill="#94a3b8" stroke="none"/><circle cx="76" cy="24" r="3" fill="#94a3b8" stroke="none"/>
+        <rect x="16" y="44" width="68" height="34" rx="6" fill="#0f172a"/>
+        <circle cx="28" cy="61" r="3.2" fill="#4ade80" stroke="none"/>
+        <circle cx="40" cy="61" r="3.2" fill="#f1fa8c" stroke="none"/>
+        <rect x="54" y="57" width="8" height="8" rx="1"/><rect x="66" y="57" width="8" height="8" rx="1"/>
+      </g>
+    </symbol>
+
+    <symbol id="ic-nas" viewBox="0 0 100 100">
+      <g fill="none" stroke="#8be9fd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="22" y="22" width="56" height="18" rx="3" fill="#0f172a"/>
+        <rect x="22" y="44" width="56" height="18" rx="3" fill="#0f172a"/>
+        <rect x="22" y="66" width="56" height="18" rx="3" fill="#0f172a"/>
+        <circle cx="33" cy="31" r="2.6" fill="#4ade80" stroke="none"/><line x1="44" y1="31" x2="68" y2="31"/>
+        <circle cx="33" cy="53" r="2.6" fill="#4ade80" stroke="none"/><line x1="44" y1="53" x2="68" y2="53"/>
+        <circle cx="33" cy="75" r="2.6" fill="#8be9fd" stroke="none"/><line x1="44" y1="75" x2="68" y2="75"/>
+      </g>
+    </symbol>
+
+    <symbol id="ic-pc" viewBox="0 0 100 100">
+      <g fill="none" stroke="#a78bfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="16" y="22" width="68" height="46" rx="4" fill="#0f172a"/>
+        <path d="M40 68v10M60 68v10M34 82h32" />
+        <text x="50" y="52" font-size="26" fill="#a78bfa" stroke="none" text-anchor="middle" font-weight="700">&lt;/&gt;</text>
+      </g>
+    </symbol>
+
+    <symbol id="ic-cam" viewBox="0 0 100 100">
+      <g fill="none" stroke="#f472b6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="18" y="34" width="46" height="26" rx="5" fill="#0f172a"/>
+        <circle cx="30" cy="47" r="6" stroke="#f472b6"/><circle cx="30" cy="47" r="2" fill="#f472b6" stroke="none"/>
+        <path d="M64 42l16-8v32l-16-8z" fill="#0f172a"/>
+        <rect x="26" y="60" width="12" height="10" rx="2"/><path d="M32 70v8M22 82h20"/>
+        <circle cx="54" cy="42" r="2" fill="#4ade80" stroke="none"/>
+      </g>
+    </symbol>
+
+    <symbol id="ic-rtsp" viewBox="0 0 100 100">
+      <g fill="none" stroke="#fb923c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="16" y="40" width="40" height="22" rx="4" fill="#0f172a"/>
+        <path d="M56 46l14-7v24l-14-7z" fill="#0f172a"/>
+        <circle cx="48" cy="34" r="5" stroke="#fb923c"/>
+        <rect x="26" y="62" width="10" height="9" rx="2"/><path d="M31 71v7M22 82h18"/>
+        <path d="M70 30c7 7 7 33 0 40M80 22c12 12 12 54 0 66" stroke="#4ade80" stroke-width="2.4" opacity=".9"/>
+      </g>
+    </symbol>
+
+    <symbol id="ic-phone" viewBox="0 0 100 100">
+      <g fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="32" y="12" width="36" height="76" rx="8" fill="#0f172a"/>
+        <line x1="44" y1="20" x2="56" y2="20"/>
+        <line x1="42" y1="33" x2="58" y2="33"/><line x1="42" y1="42" x2="58" y2="42"/><line x1="42" y1="51" x2="52" y2="51"/>
+        <circle cx="50" cy="78" r="3"/>
+        <text x="50" y="65" font-size="14" fill="#4ade80" stroke="none" text-anchor="middle" font-weight="700">API</text>
+      </g>
+    </symbol>
+  </defs>
+
+  <!-- background -->
+  <rect width="1600" height="1060" fill="url(#bg)"/>
+  <rect width="1600" height="1060" fill="url(#glowP)" transform="translate(1150 -140)"/>
+  <ellipse cx="300" cy="300" rx="760" ry="420" fill="url(#glowC)"/>
+
+  <!-- title -->
+  <text x="64" y="66" font-size="40" font-weight="700" fill="url(#brand)">Red Teamer Labs</text>
+  <text x="66" y="98" font-size="20" fill="#94a3b8">multi-stage attack chain across a segmented network</text>
+
+  <!-- ===== DMZ zone ===== -->
+  <rect x="56" y="128" width="1488" height="470" rx="18" fill="#8be9fd" fill-opacity=".03" stroke="#38bdf8" stroke-opacity=".5" stroke-width="2"/>
+  <rect x="80" y="112" width="360" height="34" rx="17" fill="#07131d" stroke="#38bdf8" stroke-opacity=".6"/>
+  <text x="100" y="135" font-size="18" fill="#8be9fd" font-weight="600">DMZ · 10.10.10.0/24 · your foothold</text>
+
+  <!-- ===== INTERNAL zone ===== -->
+  <rect x="56" y="700" width="1488" height="300" rx="18" fill="#d946ef" fill-opacity=".04" stroke="#d946ef" stroke-opacity=".55" stroke-width="2" stroke-dasharray="10 8"/>
+  <rect x="80" y="684" width="560" height="34" rx="17" fill="#160a1b" stroke="#d946ef" stroke-opacity=".6"/>
+  <text x="100" y="707" font-size="18" fill="#f0abfc" font-weight="600">INTERNAL · 10.20.20.0/24 · internal: true — NOT routed (reach only via the router)</text>
+
+  <!-- ===== connections (drawn before nodes) ===== -->
+  <!-- recon: attacker sees DMZ peers -->
+  <g stroke="#64748b" stroke-width="2" stroke-dasharray="3 6" fill="none" opacity=".7" marker-end="url(#arrowG)">
+    <path d="M360 300C480 250 560 250 628 262"/>
+    <path d="M360 320C560 300 760 300 858 300"/>
+    <path d="M360 340C640 360 920 352 1118 322"/>
+  </g>
+  <!-- attack: attacker -> router -->
+  <path d="M352 400C560 470 640 500 726 536" fill="none" stroke="#ec4899" stroke-width="3.5" marker-end="url(#arrow)" filter="url(#soft)"/>
+  <!-- pivot: router -> internal -->
+  <path d="M800 686C800 720 800 735 800 752" fill="none" stroke="#38bdf8" stroke-width="3.5" marker-end="url(#arrowC)"/>
+  <path d="M770 770C680 800 640 806 612 812" fill="none" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrowC)"/>
+  <path d="M836 770C940 800 980 806 1004 812" fill="none" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrowC)"/>
+  <!-- loot: phone -> camera -->
+  <path d="M648 834C760 858 820 856 936 842" fill="none" stroke="#4ade80" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+
+  <!-- connection labels -->
+  <g font-size="15" fill="#cbd5e1">
+    <rect x="430" y="452" width="330" height="26" rx="13" fill="#0b1120" stroke="#ec4899" stroke-opacity=".5"/>
+    <text x="446" y="470" fill="#f9a8d4">① leak · ② crack md5crypt · ③ cmd injection → RCE</text>
+    <rect x="110" y="748" width="230" height="24" rx="12" fill="#0b1120" stroke="#38bdf8" stroke-opacity=".5"/>
+    <text x="124" y="765" fill="#8be9fd">④ pivot (dual-homed eth1)</text>
+    <rect x="110" y="784" width="214" height="24" rx="12" fill="#0b1120" stroke="#38bdf8" stroke-opacity=".5"/>
+    <text x="124" y="801" fill="#8be9fd">⑤ IDOR + path traversal</text>
+    <rect x="700" y="866" width="210" height="24" rx="12" fill="#0b1120" stroke="#4ade80" stroke-opacity=".5"/>
+    <text x="714" y="883" fill="#86efac">⑥ looted operator creds</text>
+  </g>
+
+  <!-- ===== NODES ===== -->
+  <!-- helper: each node is a card + icon + labels -->
+
+  <!-- attacker (hero) -->
+  <g filter="url(#card)">
+    <rect x="120" y="226" width="246" height="248" rx="16" fill="#0b1120" stroke="#a78bfa" stroke-width="2"/>
+  </g>
+  <use href="#ic-hacker" x="180" y="250" width="126" height="126"/>
+  <text x="243" y="410" text-anchor="middle" font-size="22" font-weight="700" fill="#e2e8f0">attacker</text>
+  <text x="243" y="434" text-anchor="middle" font-size="15" fill="#94a3b8">10.10.10.100</text>
+  <text x="243" y="456" text-anchor="middle" font-size="13" fill="#64748b">nmap · john · curl · pivot</text>
+
+  <!-- nas -->
+  <g filter="url(#card)"><rect x="534" y="200" width="188" height="186" rx="14" fill="#0b1120" stroke="#27303a" stroke-width="2"/></g>
+  <use href="#ic-nas" x="566" y="214" width="92" height="92"/>
+  <text x="628" y="332" text-anchor="middle" font-size="18" font-weight="700" fill="#e2e8f0">nas</text>
+  <text x="628" y="353" text-anchor="middle" font-size="13" fill="#94a3b8">10.10.10.5 · SMB</text>
+  <text x="628" y="372" text-anchor="middle" font-size="12" fill="#8be9fd">anonymous share</text>
+
+  <!-- pc1 / DVWA -->
+  <g filter="url(#card)"><rect x="806" y="200" width="188" height="186" rx="14" fill="#0b1120" stroke="#27303a" stroke-width="2"/></g>
+  <use href="#ic-pc" x="844" y="214" width="92" height="92"/>
+  <text x="900" y="332" text-anchor="middle" font-size="18" font-weight="700" fill="#e2e8f0">pc1</text>
+  <text x="900" y="353" text-anchor="middle" font-size="13" fill="#94a3b8">10.10.10.10 · DVWA</text>
+  <text x="900" y="372" text-anchor="middle" font-size="12" fill="#c4b5fd">SQLi · XSS · cmd inj</text>
+
+  <!-- cam1 -->
+  <g filter="url(#card)"><rect x="1086" y="200" width="188" height="186" rx="14" fill="#0b1120" stroke="#27303a" stroke-width="2"/></g>
+  <use href="#ic-cam" x="1134" y="214" width="92" height="92"/>
+  <text x="1180" y="332" text-anchor="middle" font-size="18" font-weight="700" fill="#e2e8f0">cam1</text>
+  <text x="1180" y="353" text-anchor="middle" font-size="13" fill="#94a3b8">10.10.10.20</text>
+  <text x="1180" y="372" text-anchor="middle" font-size="12" fill="#f9a8d4">default creds</text>
+
+  <!-- router (straddles both zones) -->
+  <g filter="url(#card)"><rect x="686" y="500" width="228" height="186" rx="16" fill="#0b1120" stroke="url(#brand)" stroke-width="3"/></g>
+  <use href="#ic-router" x="754" y="512" width="92" height="92"/>
+  <text x="800" y="630" text-anchor="middle" font-size="20" font-weight="700" fill="#e2e8f0">router</text>
+  <text x="800" y="651" text-anchor="middle" font-size="13" fill="#94a3b8">10.10.10.2 · 10.20.20.254</text>
+  <text x="800" y="670" text-anchor="middle" font-size="12" fill="#f1fa8c">dual-homed · RCE = pivot</text>
+
+  <!-- phone -->
+  <g filter="url(#card)"><rect x="466" y="748" width="188" height="186" rx="14" fill="#0b1120" stroke="#27303a" stroke-width="2"/></g>
+  <use href="#ic-phone" x="514" y="760" width="92" height="92"/>
+  <text x="560" y="880" text-anchor="middle" font-size="18" font-weight="700" fill="#e2e8f0">phone</text>
+  <text x="560" y="901" text-anchor="middle" font-size="13" fill="#94a3b8">10.20.20.50 · API</text>
+  <text x="560" y="920" text-anchor="middle" font-size="12" fill="#86efac">IDOR + traversal</text>
+
+  <!-- rtspcam -->
+  <g filter="url(#card)"><rect x="946" y="748" width="208" height="186" rx="14" fill="#0b1120" stroke="#27303a" stroke-width="2"/></g>
+  <use href="#ic-rtsp" x="1004" y="760" width="92" height="92"/>
+  <text x="1050" y="880" text-anchor="middle" font-size="18" font-weight="700" fill="#e2e8f0">rtspcam</text>
+  <text x="1050" y="901" text-anchor="middle" font-size="13" fill="#94a3b8">10.20.20.60 · RTSP+web</text>
+  <text x="1050" y="920" text-anchor="middle" font-size="12" fill="#fdba74">cmd inj → RCE</text>
+
+  <!-- flag -->
+  <g transform="translate(1196 792)">
+    <path d="M0 0v76" stroke="#f1fa8c" stroke-width="3"/>
+    <path d="M0 4h46l-10 13 10 13H0z" fill="#f1fa8c"/>
+    <text x="4" y="92" font-size="13" fill="#f1fa8c" font-weight="700">⑦ /root/flag.txt</text>
+  </g>
+
+  <!-- footer legend -->
+  <text x="64" y="1034" font-size="14" fill="#64748b">Docker / Podman · 2 segments · 7 devices  —  recon → crack → RCE → pivot → IDOR/traversal → camera RCE  ·  authorized, own-machine learning only</text>
+</svg>

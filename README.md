@@ -66,28 +66,9 @@ segment (`10.20.20.0/24`) is created with `internal: true`, so Docker gives it
 **no route out** — you cannot reach it from your foothold until you own the
 router that bridges both.
 
-```mermaid
-flowchart LR
-    subgraph DMZ["DMZ  ·  10.10.10.0/24  (your foothold)"]
-        ATT["attacker  .100<br/>nmap · curl · smbclient<br/>john/crack · sshpass · proxychains"]
-        NAS["nas  .5<br/>anonymous SMB share"]
-        PC1["pc1  .10<br/>DVWA web app"]
-        CAM["cam1  .20<br/>IP-cam panel<br/>(default creds)"]
-        RT["router  .2<br/>dual-homed gateway"]
-    end
-
-    subgraph INT["internal  ·  10.20.20.0/24  (internal: true — NOT routed)"]
-        RT2["router  .254<br/>(eth1)"]
-        PH["phone  .50<br/>companion API"]
-        RC["rtspcam  .60<br/>NVR admin + RTSP"]
-    end
-
-    ATT --> NAS & PC1 & CAM
-    ATT -->|"attacks"| RT
-    RT === RT2
-    RT2 -. "pivot only" .-> PH
-    RT2 -. "pivot only" .-> RC
-```
+<p align="center">
+  <img src="assets/network.png" alt="Red Teamer Labs — network topology and attack path" width="100%">
+</p>
 
 ### Devices
 
@@ -108,17 +89,9 @@ flowchart LR
 The "hard path" is a single connected chain: each stage produces the exact loot
 the next stage needs.
 
-```mermaid
-flowchart TD
-    A["① RECON<br/>scan the DMZ"] --> B["② ROUTER: GET /backup.cfg<br/>(no auth) leaks admin md5crypt hash"]
-    B --> C["crack the hash offline<br/>admin : ********"]
-    C --> D["③ log in → /admin/ping<br/>OS command injection → <b>root RCE</b>"]
-    D --> E["④ PIVOT<br/>router is dual-homed →<br/>reach 10.20.20.0/24"]
-    E --> F["⑤ PHONE API<br/>IDOR (X-User-Id header) +<br/>path traversal → steal credentials.txt"]
-    F --> G["⑥ CAMERA<br/>log in with looted operator creds"]
-    G --> H["⑦ firmware 'update URL' → shell<br/>command injection → <b>root RCE</b>"]
-    H --> I["🚩 /root/flag.txt"]
-```
+<p align="center">
+  <img src="assets/killchain.png" alt="Red Teamer Labs — the kill chain, stage by stage" width="100%">
+</p>
 
 1. **Recon.** From the attacker box, sweep the DMZ (`nmap -sn`, then
    `-sV`). Four live hosts answer; the internal segment is invisible.

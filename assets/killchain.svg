@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace">
+  <defs>
+    <linearGradient id="kbrand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#ec4899"/><stop offset="1" stop-color="#d946ef"/>
+    </linearGradient>
+    <linearGradient id="kbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070c1a"/><stop offset="1" stop-color="#02030a"/>
+    </linearGradient>
+    <filter id="kcard" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity=".5"/>
+    </filter>
+    <marker id="karr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#ec4899"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="600" fill="url(#kbg)"/>
+  <text x="48" y="58" font-size="34" font-weight="700" fill="url(#kbrand)">The kill chain</text>
+  <text x="50" y="86" font-size="17" fill="#94a3b8">each stage yields exactly the loot the next one needs</text>
+
+  <!-- connectors (serpentine: top L→R, down, bottom R→L) -->
+  <g fill="none" stroke="#ec4899" stroke-width="3" marker-end="url(#karr)">
+    <path d="M388 196H404"/><path d="M768 196H784"/><path d="M1148 196H1164"/>
+    <path d="M1330 266V300C1330 330 1330 348 1300 348H1180"/>
+    <path d="M824 420H808"/><path d="M444 420H428"/>
+  </g>
+
+  <!-- ===== top row: 1..4 ===== -->
+  <!-- card template inlined per stage -->
+  <!-- 1 Recon -->
+  <g filter="url(#kcard)"><rect x="48" y="128" width="340" height="136" rx="14" fill="#0b1120" stroke="#38bdf8" stroke-width="2"/></g>
+  <circle cx="86" cy="164" r="18" fill="#38bdf8" fill-opacity=".15" stroke="#38bdf8"/><text x="86" y="171" text-anchor="middle" font-size="18" font-weight="700" fill="#8be9fd">1</text>
+  <text x="120" y="162" font-size="20" font-weight="700" fill="#e2e8f0">Recon</text>
+  <text x="120" y="190" font-size="14" fill="#94a3b8">sweep the DMZ: nmap -sn / -sV</text>
+  <text x="68" y="240" font-size="13" fill="#64748b">→ 4 DMZ hosts; internal invisible</text>
+
+  <!-- 2 Config leak -->
+  <g filter="url(#kcard)"><rect x="428" y="128" width="340" height="136" rx="14" fill="#0b1120" stroke="#8be9fd" stroke-width="2"/></g>
+  <circle cx="466" cy="164" r="18" fill="#38bdf8" fill-opacity=".15" stroke="#38bdf8"/><text x="466" y="171" text-anchor="middle" font-size="18" font-weight="700" fill="#8be9fd">2</text>
+  <text x="500" y="162" font-size="20" font-weight="700" fill="#e2e8f0">Config leak</text>
+  <text x="500" y="190" font-size="14" fill="#94a3b8">GET /backup.cfg — no auth</text>
+  <text x="448" y="240" font-size="13" fill="#f1fa8c">→ loot: admin md5crypt hash</text>
+
+  <!-- 3 Crack + RCE -->
+  <g filter="url(#kcard)"><rect x="808" y="128" width="340" height="136" rx="14" fill="#0b1120" stroke="#ec4899" stroke-width="2"/></g>
+  <circle cx="846" cy="164" r="18" fill="#ec4899" fill-opacity=".15" stroke="#ec4899"/><text x="846" y="171" text-anchor="middle" font-size="18" font-weight="700" fill="#f9a8d4">3</text>
+  <text x="880" y="162" font-size="20" font-weight="700" fill="#e2e8f0">Crack → RCE</text>
+  <text x="880" y="190" font-size="14" fill="#94a3b8">john → login → cmd injection</text>
+  <text x="828" y="240" font-size="13" fill="#f9a8d4">→ root shell on the router</text>
+
+  <!-- 4 Pivot -->
+  <g filter="url(#kcard)"><rect x="1188" y="128" width="340" height="136" rx="14" fill="#0b1120" stroke="#f1fa8c" stroke-width="2"/></g>
+  <circle cx="1226" cy="164" r="18" fill="#f1fa8c" fill-opacity=".15" stroke="#f1fa8c"/><text x="1226" y="171" text-anchor="middle" font-size="18" font-weight="700" fill="#f1fa8c">4</text>
+  <text x="1260" y="162" font-size="20" font-weight="700" fill="#e2e8f0">Pivot</text>
+  <text x="1260" y="190" font-size="14" fill="#94a3b8">router is dual-homed (eth1)</text>
+  <text x="1208" y="240" font-size="13" fill="#f1fa8c">→ 10.20.20.0/24 now reachable</text>
+
+  <!-- ===== bottom row: 5..7 (right→left) ===== -->
+  <!-- 5 Phone -->
+  <g filter="url(#kcard)"><rect x="828" y="352" width="340" height="136" rx="14" fill="#0b1120" stroke="#4ade80" stroke-width="2"/></g>
+  <circle cx="866" cy="388" r="18" fill="#4ade80" fill-opacity=".15" stroke="#4ade80"/><text x="866" y="395" text-anchor="middle" font-size="18" font-weight="700" fill="#86efac">5</text>
+  <text x="900" y="386" font-size="20" font-weight="700" fill="#e2e8f0">Phone API</text>
+  <text x="900" y="414" font-size="14" fill="#94a3b8">IDOR (X-User-Id) + traversal</text>
+  <text x="848" y="464" font-size="13" fill="#86efac">→ loot: credentials.txt (cam creds)</text>
+
+  <!-- 6 Camera login -->
+  <g filter="url(#kcard)"><rect x="448" y="352" width="340" height="136" rx="14" fill="#0b1120" stroke="#fb923c" stroke-width="2"/></g>
+  <circle cx="486" cy="388" r="18" fill="#fb923c" fill-opacity=".15" stroke="#fb923c"/><text x="486" y="395" text-anchor="middle" font-size="18" font-weight="700" fill="#fdba74">6</text>
+  <text x="520" y="386" font-size="20" font-weight="700" fill="#e2e8f0">Camera login</text>
+  <text x="520" y="414" font-size="14" fill="#94a3b8">looted operator creds</text>
+  <text x="468" y="464" font-size="13" fill="#fdba74">+ open RTSP stream, no auth</text>
+
+  <!-- 7 Camera RCE -->
+  <g filter="url(#kcard)"><rect x="68" y="352" width="340" height="136" rx="14" fill="#0b1120" stroke="url(#kbrand)" stroke-width="2.5"/></g>
+  <circle cx="106" cy="388" r="18" fill="#d946ef" fill-opacity=".18" stroke="#d946ef"/><text x="106" y="395" text-anchor="middle" font-size="18" font-weight="700" fill="#f0abfc">7</text>
+  <text x="140" y="386" font-size="20" font-weight="700" fill="#e2e8f0">Camera RCE</text>
+  <text x="140" y="414" font-size="14" fill="#94a3b8">firmware URL → cmd injection</text>
+  <g transform="translate(70 440)"><path d="M0 0v22" stroke="#f1fa8c" stroke-width="2.5"/><path d="M0 2h30l-7 8 7 8H0z" fill="#f1fa8c"/><text x="40" y="18" font-size="14" font-weight="700" fill="#f1fa8c">/root/flag.txt — owned</text></g>
+
+  <text x="48" y="574" font-size="14" fill="#64748b">Authorized, own-machine learning only · github.com/voidsecurity404/red-team-lab</text>
+</svg>
